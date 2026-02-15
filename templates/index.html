@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profit Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #000000, #1a0000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            background: #111;
+            padding: 40px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+            text-align: center;
+        }
+
+        h1 {
+            color: orange;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #1c1c1c;
+            color: white;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid orange;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(to right, red, orange);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .error {
+            margin-top: 15px;
+            color: red;
+            font-weight: bold;
+        }
+
+        .profit {
+            color: lime;
+            font-weight: bold;
+        }
+
+        .loss {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Easiest Calculate Your Profit</h1>
+
+    <form method="POST">
+        <input type="number" step="any" name="buyPrice" placeholder="Buying Price ($)" required>
+        <input type="number" step="any" name="investment" placeholder="Investment ($)" required>
+        <input type="number" step="any" name="sellPrice" placeholder="Sell Price ($)" required>
+
+        <button type="submit">Calculate Profit</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+        <div class="result">
+            Buying Price: ${{ result.buy_price }} <br>
+            Investment: ${{ result.investment }} <br>
+            Sell Price: ${{ result.sell_price }} <br><br>
+
+            Coins You Get: {{ result.quantity }} Coins <br><br>
+
+            {% if result.profit >= 0 %}
+                <span class="profit">Profit: ${{ result.profit }}</span>
+            {% else %}
+                <span class="loss">Loss: ${{ result.profit }}</span>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
